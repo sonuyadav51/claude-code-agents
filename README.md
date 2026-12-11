@@ -1,5 +1,7 @@
 # Claude Code agents, hooks and templates
 
+[![Claude Code ready](https://img.shields.io/badge/Claude%20Code-ready-F0B43C?labelColor=1A2233)](#claude-code-ready)
+
 Ready-to-use [Claude Code](https://docs.claude.com/en/docs/claude-code) subagents, safety hooks and CLAUDE.md templates for real projects.
 
 - **12 subagents** that take work off your main session: independent code and security review, test writing, codebase search, docs research, root-cause debugging, planning, migration checks, Shopify API and theme work, docs and changelogs.
@@ -98,6 +100,15 @@ Copy one into your repo as `CLAUDE.md` and fill in the blanks: [`generic`](templ
 - `python3 tests/test_hooks.py` runs every hook against 57 real commands and file paths.
 - `python3 scripts/validate.py` checks every agent file, the hook tests and that the marketplace is up to date. CI runs it on every push.
 - The hooks and agents were also tried in live Claude Code sessions: a force push and a `.env` write were blocked, and a review request was handed to `code-reviewer`, which found the real bug.
+
+## Claude Code ready
+
+Want to add an agent or a hook rule? Open the repo in Claude Code and ask in plain words: "add a subagent that reviews SQL queries", "block git clean -fdx", "cut a release". Everything Claude needs is in the repo:
+
+- `CLAUDE.md`: the commands, where things live and the rules for agents and hooks.
+- Skills: `add-agent`, `add-hook` (tests first) and `release`.
+- Agent: `agent-reviewer` checks agent files and hooks against the rules.
+- Hooks: this repo runs its own safety hooks on itself, and runs `scripts/validate.py` (agent files, marketplace, hook tests) after every edit.
 
 ## Contributing
 

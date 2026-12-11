@@ -1,0 +1,27 @@
+{
+  "permissions": {
+    "allow": ["Bash(python3 scripts/validate.py:*)", "Bash(python3 scripts/build-marketplace.py:*)", "Bash(python3 tests/test_hooks.py:*)", "Bash(claude plugin validate:*)", "Bash(git status:*)", "Bash(git diff:*)", "Bash(git log:*)"]
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          { "type": "command", "command": "python3 \"$CLAUDE_PROJECT_DIR/hooks/safety/block-dangerous-commands.py\"", "timeout": 10 },
+          { "type": "command", "command": "python3 \"$CLAUDE_PROJECT_DIR/hooks/safety/scan-commit.py\"", "timeout": 20 },
+          { "type": "command", "command": "python3 \"$CLAUDE_PROJECT_DIR/hooks/safety/protect-files.py\"", "timeout": 10 }
+        ]
+      },
+      {
+        "matcher": "Edit|Write|MultiEdit",
+        "hooks": [{ "type": "command", "command": "python3 \"$CLAUDE_PROJECT_DIR/hooks/safety/protect-files.py\"", "timeout": 10 }]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Edit|Write|MultiEdit",
+        "hooks": [{ "type": "command", "command": "python3 \"$CLAUDE_PROJECT_DIR/.claude/hooks/validate-on-edit.py\"", "timeout": 100 }]
+      }
+    ]
+  }
+}
