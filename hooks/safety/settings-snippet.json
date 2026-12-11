@@ -1,0 +1,20 @@
+{
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          { "type": "command", "command": "python3 /path/to/claude-code-agents/hooks/safety/block-dangerous-commands.py", "timeout": 10 },
+          { "type": "command", "command": "python3 /path/to/claude-code-agents/hooks/safety/scan-commit.py", "timeout": 20 },
+          { "type": "command", "command": "python3 /path/to/claude-code-agents/hooks/safety/protect-files.py", "timeout": 10 }
+        ]
+      },
+      {
+        "matcher": "Edit|Write|MultiEdit|NotebookEdit",
+        "hooks": [
+          { "type": "command", "command": "python3 /path/to/claude-code-agents/hooks/safety/protect-files.py", "timeout": 10 }
+        ]
+      }
+    ]
+  }
+}

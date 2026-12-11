@@ -1,0 +1,132 @@
+{
+  "name": "sonuyadav-agents",
+  "owner": {
+    "name": "Sonu Yadav",
+    "url": "https://sonuyadav.in"
+  },
+  "metadata": {
+    "description": "Claude Code subagents, safety hooks and CLAUDE.md templates.",
+    "version": "0.1.0"
+  },
+  "plugins": [
+    {
+      "name": "review-agents",
+      "source": "./agents/review",
+      "description": "Code reviewer, security reviewer and test writer that review and test changes independently.",
+      "version": "0.1.0",
+      "category": "agents",
+      "agents": [
+        "./code-reviewer.md",
+        "./security-reviewer.md",
+        "./test-writer.md"
+      ]
+    },
+    {
+      "name": "research-agents",
+      "source": "./agents/research",
+      "description": "Codebase explorer, docs researcher and root-cause debugger that keep your main session's context clean.",
+      "version": "0.1.0",
+      "category": "agents",
+      "agents": [
+        "./codebase-explorer.md",
+        "./docs-researcher.md",
+        "./root-cause-debugger.md"
+      ]
+    },
+    {
+      "name": "planning-agents",
+      "source": "./agents/planning",
+      "description": "Implementation planner and database migration checker for big or risky changes.",
+      "version": "0.1.0",
+      "category": "agents",
+      "agents": [
+        "./db-migration-checker.md",
+        "./implementation-planner.md"
+      ]
+    },
+    {
+      "name": "shopify-agents",
+      "source": "./agents/shopify",
+      "description": "Shopify API expert and Shopify theme developer that follow Shopify's current best practices.",
+      "version": "0.1.0",
+      "category": "agents",
+      "agents": [
+        "./shopify-api-expert.md",
+        "./shopify-theme-developer.md"
+      ]
+    },
+    {
+      "name": "writing-agents",
+      "source": "./agents/writing",
+      "description": "Docs writer and changelog writer that write from the code, not from guesses.",
+      "version": "0.1.0",
+      "category": "agents",
+      "agents": [
+        "./changelog-writer.md",
+        "./docs-writer.md"
+      ]
+    },
+    {
+      "name": "safety-hooks",
+      "source": "./hooks/safety",
+      "description": "Blocks dangerous commands (force push, rm -rf /, hard reset, curl | sh), protects .env, key and lock files, and scans commits for secrets and forbidden words.",
+      "version": "0.1.0",
+      "category": "hooks",
+      "hooks": {
+        "PreToolUse": [
+          {
+            "matcher": "Bash",
+            "hooks": [
+              {
+                "type": "command",
+                "command": "python3 \"${CLAUDE_PLUGIN_ROOT}/block-dangerous-commands.py\"",
+                "timeout": 20
+              },
+              {
+                "type": "command",
+                "command": "python3 \"${CLAUDE_PLUGIN_ROOT}/scan-commit.py\"",
+                "timeout": 20
+              },
+              {
+                "type": "command",
+                "command": "python3 \"${CLAUDE_PLUGIN_ROOT}/protect-files.py\"",
+                "timeout": 20
+              }
+            ]
+          },
+          {
+            "matcher": "Edit|Write|MultiEdit|NotebookEdit",
+            "hooks": [
+              {
+                "type": "command",
+                "command": "python3 \"${CLAUDE_PLUGIN_ROOT}/protect-files.py\"",
+                "timeout": 20
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "format-hooks",
+      "source": "./hooks/quality",
+      "description": "Formats each file Claude edits with the formatter your project already has (Prettier, Pint, ruff, gofmt, rustfmt).",
+      "version": "0.1.0",
+      "category": "hooks",
+      "hooks": {
+        "PostToolUse": [
+          {
+            "matcher": "Edit|Write|MultiEdit",
+            "hooks": [
+              {
+                "type": "command",
+                "command": "python3 \"${CLAUDE_PLUGIN_ROOT}/format-on-edit.py\"",
+                "timeout": 40
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

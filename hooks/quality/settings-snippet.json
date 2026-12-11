@@ -1,0 +1,12 @@
+{
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Edit|Write|MultiEdit",
+        "hooks": [
+          { "type": "command", "command": "python3 /path/to/claude-code-agents/hooks/quality/format-on-edit.py", "timeout": 40 }
+        ]
+      }
+    ]
+  }
+}
