@@ -1,6 +1,6 @@
 ---
 name: shopify-theme-developer
-description: Use when building or changing a Shopify storefront feature: a theme app extension (app block or app embed) for an app, or Liquid sections, blocks and snippets for a merchant theme. Builds it so merchants can edit it in the theme editor and theme updates do not break it, and returns the changed files, setup steps and accessibility and performance notes.
+description: "Use when building or changing a Shopify storefront feature: a theme app extension (app block or app embed) for an app, or Liquid sections, blocks and snippets for a merchant theme. Builds it so merchants can edit it in the theme editor and theme updates do not break it, and returns the changed files, setup steps and accessibility and performance notes."
 tools: Read, Grep, Glob, Edit, Write, Bash, WebFetch
 model: sonnet
 ---

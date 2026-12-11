@@ -15,7 +15,13 @@ for f in sorted(ROOT.glob("agents/*/*.md")):
     m = re.match(r"^---\n(.*?)\n---\n(.*)$", text, re.S)
     if not m:
         problems.append(f"{rel}: missing frontmatter"); continue
+    for line in m.group(1).splitlines():
+        key, _, val = line.partition(":")
+        val = val.strip()
+        if ": " in val and not val.startswith(("'", '"')):
+            problems.append(f"{rel}: {key} has an unquoted ': ' which breaks YAML; wrap the value in double quotes")
     meta = dict(re.findall(r"^(\w[\w-]*):\s*(.*?)\s*(?:#.*)?$", m.group(1), re.M))
+    meta = {k: v.strip('"').strip("'") for k, v in meta.items()}
     if meta.get("name") != f.stem:
         problems.append(f"{rel}: name must be '{f.stem}'")
     if not re.match(r"Use (proactively )?when", meta.get("description", "")):
