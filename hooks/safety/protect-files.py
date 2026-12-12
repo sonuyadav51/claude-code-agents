@@ -5,12 +5,25 @@ through the package manager instead) and anything inside .git/. For Bash it catc
 those files too: > and >> redirects, tee, sed -i, cp, mv and truncate.
 Add more patterns (comma separated globs) in the CLAUDE_PROTECT_EXTRA environment variable.
 """
-import fnmatch, json, os, sys
+import json, os, sys
 
-try:
-    data = json.load(sys.stdin)
-except Exception:
-    sys.exit(0)
+# Fail closed: if this hook crashes or cannot read its input, block the call (exit 2) instead of
+# letting it through. Claude Code only blocks on exit 2; any other crash exit would allow the call.
+# Set CLAUDE_HOOKS_FAIL_OPEN=1 to allow calls when the hook itself fails.
+def _hook_failed(exc_type, exc, tb, _name=os.path.basename(sys.argv[0]), _os=os, _sys=sys):
+    try:
+        fail_open = _os.environ.get("CLAUDE_HOOKS_FAIL_OPEN") == "1"
+        _sys.stderr.write(f"Safety hook {_name} failed ({exc_type.__name__}: {exc}). "
+                          + ("Allowing the call because CLAUDE_HOOKS_FAIL_OPEN=1.\n" if fail_open else
+                             "Blocking the call to be safe. Fix the hook, or set CLAUDE_HOOKS_FAIL_OPEN=1 to allow.\n"))
+        _sys.stderr.flush()
+    except BaseException:
+        fail_open = False
+    _os._exit(0 if fail_open else 2)
+sys.excepthook = _hook_failed
+
+data = json.load(sys.stdin)
+import fnmatch
 import re, shlex
 ti = data.get("tool_input") or {}
 if data.get("tool_name") == "Bash" or ("command" in ti and "file_path" not in ti):

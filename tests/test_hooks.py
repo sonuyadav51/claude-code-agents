@@ -10,6 +10,11 @@ def run(script, payload, env=None):
                        capture_output=True, text=True, env={**os.environ, **(env or {})})
     return r.returncode
 
+def run_raw(script, text, env=None):
+    r = subprocess.run([sys.executable, os.path.join(ROOT, script)], input=text,
+                       capture_output=True, text=True, env={**os.environ, **(env or {})})
+    return r.returncode
+
 def check(name, got, want):
     global fails
     ok = got == want
@@ -62,6 +67,13 @@ with tempfile.TemporaryDirectory() as repo:
     with open(os.path.join(repo, ".claude", "forbidden-words.txt"), "w") as f: f.write("# private names\nAcmeSecretCo\n")
     stage("c.txt", "built for acmesecretco\n"); check("commit: forbidden word", run(S, commit), 2)
     check("not a commit: ignored", run(S, {"tool_input": {"command": "git status"}, "cwd": repo}), 0)
+
+# Safety hooks fail closed: a hook that cannot read its input or crashes must block (exit 2), never allow.
+for script in (D, P, S):
+    name = os.path.basename(script)
+    check(f"fail closed: {name} on bad JSON", run_raw(script, "not json"), 2)
+    check(f"fail closed: {name} on wrong input shape", run_raw(script, "[1, 2]"), 2)
+    check(f"fail open on request: {name} with CLAUDE_HOOKS_FAIL_OPEN=1", run_raw(script, "not json", {"CLAUDE_HOOKS_FAIL_OPEN": "1"}), 0)
 
 F = "hooks/quality/format-on-edit.py"
 check("format: missing file is a no-op", run(F, {"tool_input": {"file_path": "/nope/x.ts"}}), 0)

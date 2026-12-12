@@ -84,7 +84,10 @@ Agents return a short, structured result to your main session, so a 30-file sear
 | `protect-files` | Edits to `.env`, keys and certificates, lock files and `.git/`, through the edit tools and through shell writes (`>`, `>>`, `tee`, `sed -i`, `cp`, `mv`, `truncate`) |
 | `scan-commit` | `git commit` when staged changes contain AWS, GitHub, Slack, Stripe, OpenAI or Anthropic keys, private keys, `.env` files, or any word listed in `.claude/forbidden-words.txt` |
 
+They fail closed: if a safety hook crashes or cannot read its input, it blocks the call (exit 2) instead of letting it run. Claude Code only blocks on exit 2, so a hook that crashes with any other exit code would quietly allow the command.
+
 Options:
+- Allow calls when a safety hook itself fails (not recommended): set `CLAUDE_HOOKS_FAIL_OPEN=1`.
 - Solo project that pushes straight to main: set `CLAUDE_ALLOW_PUSH_MAIN=1`.
 - Protect more files: `CLAUDE_PROTECT_EXTRA="*.tfvars,config/prod/*"`.
 - Keep private names out of a public repo: list them, one per line, in `.claude/forbidden-words.txt`.
@@ -98,7 +101,7 @@ Copy one into your repo as `CLAUDE.md` and fill in the blanks: [`generic`](templ
 
 ## Tested
 
-- `python3 tests/test_hooks.py` runs every hook against 57 real commands and file paths.
+- `python3 tests/test_hooks.py` runs every hook against 57 real commands and file paths, plus broken input to check the safety hooks fail closed.
 - `python3 scripts/validate.py` checks every agent file, the hook tests and that the marketplace is up to date. CI runs it on every push.
 - The hooks and agents were also tried in live Claude Code sessions: a force push and a `.env` write were blocked, and a review request was handed to `code-reviewer`, which found the real bug.
 

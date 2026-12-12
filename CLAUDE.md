@@ -22,7 +22,7 @@ Free Claude Code subagents, safety hooks and CLAUDE.md templates, shipped as Cla
 - Generic: no company, product, person, server or private path.
 
 ## Rules for a hook
-- Python 3 standard library only, reads the hook JSON from stdin, exits 0 to allow and 2 with a reason on stderr to block. Fail open on bad input, never crash the session.
+- Python 3 standard library only, reads the hook JSON from stdin, exits 0 to allow and 2 with a reason on stderr to block. Safety hooks fail closed: they keep the `_hook_failed` excepthook so a crash or bad input exits 2 (blocks), never 1 (which Claude Code treats as allow). `CLAUDE_HOOKS_FAIL_OPEN=1` turns that off. Quality hooks (format-on-edit) fail open and never break the session.
 - Every rule gets tests in `tests/test_hooks.py`: one case it must block and one look-alike it must allow.
 - Plain words in block messages: what was blocked, why, and what to do instead.
 
