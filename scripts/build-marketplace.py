@@ -5,7 +5,7 @@ import json, pathlib
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 GROUPS = {
-    "review": "Code reviewer, security reviewer and test writer that review and test changes independently.",
+    "review": "Code reviewer, security reviewer, test writer and video reviewer that check changes and rendered videos independently.",
     "research": "Codebase explorer, docs researcher and root-cause debugger that keep your main session's context clean.",
     "planning": "Implementation planner and database migration checker for big or risky changes.",
     "shopify": "Shopify API expert and Shopify theme developer that follow Shopify's current best practices.",

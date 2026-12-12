@@ -12,13 +12,14 @@
     {
       "name": "review-agents",
       "source": "./agents/review",
-      "description": "Code reviewer, security reviewer and test writer that review and test changes independently.",
+      "description": "Code reviewer, security reviewer, test writer and video reviewer that check changes and rendered videos independently.",
       "version": "0.1.0",
       "category": "agents",
       "agents": [
         "./code-reviewer.md",
         "./security-reviewer.md",
-        "./test-writer.md"
+        "./test-writer.md",
+        "./video-reviewer.md"
       ]
     },
     {
