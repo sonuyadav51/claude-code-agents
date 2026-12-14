@@ -22,7 +22,7 @@ Inside Claude Code, add the marketplace once, then install what you want:
 
 | Plugin | What you get | Context cost |
 |---|---|---|
-| `review-agents` | code-reviewer, security-reviewer, test-writer, video-reviewer | about 215 tokens |
+| `review-agents` | code-reviewer, security-reviewer, ai-agent-reviewer, test-writer, video-reviewer | about 325 tokens |
 | `research-agents` | codebase-explorer, docs-researcher, root-cause-debugger | about 235 tokens |
 | `planning-agents` | implementation-planner, db-migration-checker | about 140 tokens |
 | `shopify-agents` | shopify-api-expert, shopify-theme-developer | about 185 tokens |
@@ -43,6 +43,7 @@ Agents return a short, structured result to your main session, so a 30-file sear
 | Agent | Use it when | Model |
 |---|---|---|
 | [`code-reviewer`](agents/review/code-reviewer.md) | Use proactively when a diff, branch or pull request is ready for an independent review before merge. | sonnet |
+| [`ai-agent-reviewer`](agents/review/ai-agent-reviewer.md) | Use proactively when code that runs an LLM agent, chatbot, tool-calling loop or AI automation is about to ship, or when the user asks "is my agent safe for production?". | sonnet |
 | [`security-reviewer`](agents/review/security-reviewer.md) | Use proactively when a change touches auth, user input, webhooks, file handling, outbound requests, secrets, payments or dependencies. | sonnet |
 | [`test-writer`](agents/review/test-writer.md) | Use when a change needs tests written or extended. | sonnet |
 | [`video-reviewer`](agents/review/video-reviewer.md) | Use proactively when a video has been rendered, before it is shown or uploaded. Checks every scene, safe areas, timing, length and loudness. | sonnet |

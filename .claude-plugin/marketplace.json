@@ -16,6 +16,7 @@
       "version": "0.1.0",
       "category": "agents",
       "agents": [
+        "./ai-agent-reviewer.md",
         "./code-reviewer.md",
         "./security-reviewer.md",
         "./test-writer.md",
